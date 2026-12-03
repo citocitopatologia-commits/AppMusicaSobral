@@ -1,0 +1,7 @@
+MUSICA SOBRAL - APP ANDROID
+
+1) Edite www/config.js e troque COLE_AQUI_A_URL_EXEC pela URL /exec da sua Web App.
+2) Envie todos os arquivos para o repositorio no GitHub.
+3) Aba Actions > "Gerar APK" > Run workflow (ou aguarde o inicio automatico).
+4) Quando terminar (verde), abra a execucao e baixe "MusicaSobral-APK" em Artifacts.
+5) Descompacte o .zip, envie o app-debug.apk ao celular e instale.

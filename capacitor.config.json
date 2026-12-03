@@ -1,0 +1,18 @@
+{
+  "appId": "br.com.sobral.musica",
+  "appName": "Música Sobral",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "allowNavigation": [
+      "script.google.com",
+      "*.google.com",
+      "*.googleusercontent.com",
+      "*.googleapis.com",
+      "*.gstatic.com",
+      "*.youtube.com",
+      "*.ytimg.com",
+      "*.googlevideo.com"
+    ]
+  }
+}

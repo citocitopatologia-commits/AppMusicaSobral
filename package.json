@@ -1,0 +1,14 @@
+{
+  "name": "app-musica-sobral",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Musica Sobral - app Android (Capacitor) que abre a Web App do Apps Script",
+  "dependencies": {
+    "@anuradev/capacitor-background-mode": "^8.2.1",
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.0.0"
+  }
+}

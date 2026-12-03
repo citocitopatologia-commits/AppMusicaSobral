@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Música Sobral</title>
+<style>
+  html,body{height:100%;margin:0;background:#0b0b10;color:#fff;font-family:system-ui,sans-serif}
+  body{display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;box-sizing:border-box}
+  #msg{font-size:16px;opacity:.85;line-height:1.5}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<div id="msg">Carregando Música Sobral…</div>
+<script>
+(async function () {
+  var msg = document.getElementById('msg');
+  var url = window.APP_URL;
+  if (!url || url.indexOf('http') !== 0) {
+    msg.textContent = 'Falta configurar a URL do app. Edite o arquivo www/config.js e gere o APK de novo.';
+    return;
+  }
+  var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  try {
+    if (window.Capacitor && Capacitor.nativePromise) {
+      // Pede permissão de notificação (necessária para tocar em segundo plano) e arma o modo segundo plano
+      try { await Capacitor.nativePromise('BackgroundMode', 'requestNotificationsPermission', {}); } catch (e) {}
+      await wait(600);
+      try {
+        await Capacitor.nativePromise('BackgroundMode', 'enable', {
+          autoStartOnBackground: true,
+          title: 'Música Sobral',
+          text: 'Tocando em segundo plano',
+          hidden: false
+        });
+      } catch (e) {}
+    }
+  } catch (e) {}
+  location.replace(url);
+})();
+</script>
+</body>
+</html>
